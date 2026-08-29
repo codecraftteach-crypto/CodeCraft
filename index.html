@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeCraft — Learn HTML & CSS. Code smarter, not harder.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1419;
+    --surface: #161B22;
+    --surface-2: #1C2430;
+    --border: #2A3441;
+    --text: #E6EDF3;
+    --text-muted: #8B949E;
+    --amber: #F2C14E;
+    --blue: #58A6FF;
+    --green: #7EE787;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,20,25,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-weight:800;font-size:19px;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;}
+  .logo .bracket{color:var(--amber);}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--text-muted);}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    background:var(--amber);color:#151515;font-weight:700;font-size:14px;
+    padding:9px 18px;border-radius:6px;
+  }
+  .nav-cta:hover{filter:brightness(1.08);}
+
+  /* HERO */
+  .hero{padding:96px 0 100px;}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .eyebrow{
+    color:var(--blue);font-size:13px;font-weight:500;letter-spacing:0.3px;
+    display:flex;align-items:center;gap:8px;margin-bottom:20px;
+  }
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
+  h1.headline{font-size:48px;font-weight:800;line-height:1.12;letter-spacing:-1px;margin-bottom:20px;}
+  h1.headline .accent{color:var(--amber);}
+  .sub{color:var(--text-muted);font-size:17px;max-width:460px;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--amber);color:#151515;font-weight:700;font-size:15px;
+    padding:14px 26px;border-radius:7px;border:none;cursor:pointer;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.07);}
+  .btn-ghost{
+    background:transparent;border:1px solid var(--border);color:var(--text);
+    font-weight:600;font-size:15px;padding:13px 24px;border-radius:7px;cursor:pointer;
+  }
+  .btn-ghost:hover{border-color:var(--text-muted);}
+
+  /* TERMINAL SIGNATURE ELEMENT */
+  .terminal{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);overflow:hidden;
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;
+    background:var(--surface-2);border-bottom:1px solid var(--border);
+  }
+  .dot{width:11px;height:11px;border-radius:50%;}
+  .dot.r{background:#ff5f57;} .dot.y{background:#febc2e;} .dot.g{background:#28c840;}
+  .term-title{margin-left:auto;font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;}
+  .term-body{padding:22px 20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;min-height:230px;}
+  .term-body .line{white-space:pre;opacity:0;animation:reveal .3s forwards;}
+  .kw{color:var(--blue);} .fn{color:var(--amber);} .str{color:var(--green);} .cm{color:var(--text-muted);}
+  .cursor{display:inline-block;width:8px;height:16px;background:var(--amber);vertical-align:middle;animation:blink 1s step-end infinite;}
+  @keyframes reveal{to{opacity:1;}}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* FEATURES */
+  section{padding:88px 0;}
+  .section-head{max-width:560px;margin-bottom:52px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  h2{font-size:32px;font-weight:800;letter-spacing:-0.5px;margin-bottom:12px;}
+  .section-head p{color:var(--text-muted);font-size:16px;}
+  .features{border-top:1px solid var(--border);}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .feature{background:var(--bg);padding:32px 26px;}
+  .feature .fico{color:var(--amber);font-family:'JetBrains Mono',monospace;font-size:13px;margin-bottom:14px;}
+  .feature h3{font-size:18px;font-weight:700;margin-bottom:10px;}
+  .feature p{color:var(--text-muted);font-size:14.5px;}
+
+  /* CURRICULUM PATH (real sequence -> numbering justified) */
+  .path{background:var(--surface);}
+  .path-track{position:relative;padding-left:36px;}
+  .path-track::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--border);}
+  .path-step{position:relative;padding:0 0 40px 26px;}
+  .path-step:last-child{padding-bottom:0;}
+  .path-num{
+    position:absolute;left:-36px;top:0;width:24px;height:24px;border-radius:50%;
+    background:var(--surface-2);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);font-weight:700;
+  }
+  .path-step h3{font-size:17px;font-weight:700;margin-bottom:6px;}
+  .path-step p{color:var(--text-muted);font-size:14.5px;max-width:520px;}
+
+  /* PRICING */
+  .pricing{background:var(--surface);}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:760px;}
+  .price-card{
+    background:var(--bg);border:1px solid var(--border);border-radius:14px;
+    padding:34px 30px;display:flex;flex-direction:column;
+  }
+  .price-card .ptag{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--blue);margin-bottom:14px;}
+  .price-card h3{font-size:21px;font-weight:800;margin-bottom:6px;}
+  .price-card .pdesc{color:var(--text-muted);font-size:14px;margin-bottom:22px;}
+  .price-amount{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:800;margin-bottom:4px;}
+  .price-amount .cur{font-size:16px;color:var(--text-muted);font-weight:500;margin-left:4px;}
+  .price-note{color:var(--text-muted);font-size:12.5px;margin-bottom:24px;}
+  .price-list{list-style:none;margin-bottom:26px;flex-grow:1;}
+  .price-list li{font-size:14px;color:var(--text-muted);padding:6px 0;display:flex;gap:8px;align-items:flex-start;}
+  .price-list li::before{content:"✓";color:var(--green);font-family:'JetBrains Mono',monospace;flex-shrink:0;}
+
+  /* INSTRUCTOR PORTAL */
+  .portal{border-top:1px solid var(--border);}
+  .portal-box{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:40px;max-width:640px;
+  }
+  .portal-box h2{font-size:24px;margin-bottom:8px;}
+  .portal-box > p{color:var(--text-muted);font-size:14.5px;margin-bottom:26px;}
+  .portal-gate .field{margin-bottom:14px;}
+  .lecture-form{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;}
+  .lecture-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .lecture-item{
+    background:var(--bg);border:1px solid var(--border);border-radius:8px;
+    padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .lecture-item .li-title{font-size:14.5px;font-weight:600;}
+  .lecture-item .li-link{font-size:12.5px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;word-break:break-all;}
+  .lecture-item .li-del{
+    background:transparent;border:1px solid var(--border);color:var(--text-muted);
+    font-size:12px;padding:6px 10px;border-radius:6px;cursor:pointer;flex-shrink:0;
+  }
+  .lecture-item .li-del:hover{border-color:#ff7b72;color:#ff7b72;}
+  .portal-empty{color:var(--text-muted);font-size:13.5px;font-style:italic;}
+  .portal-logout{background:none;border:none;color:var(--text-muted);font-size:12.5px;text-decoration:underline;cursor:pointer;margin-top:18px;}
+
+  /* ENROLL & PAY */
+  .enroll{background:var(--surface);}
+  .enroll-box{
+    background:var(--bg);border:1px solid var(--border);border-radius:14px;
+    padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;
+  }
+  .enroll-steps .step{display:flex;gap:14px;margin-bottom:22px;}
+  .step-num{
+    width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber);font-weight:700;
+  }
+  .step h4{font-size:15.5px;font-weight:700;margin-bottom:4px;}
+  .step p{color:var(--text-muted);font-size:13.5px;}
+  .jazzcash-card{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:10px;
+    padding:18px 20px;margin-top:8px;
+  }
+  .jazzcash-card .jc-label{font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-bottom:4px;}
+  .jazzcash-card .jc-number{font-size:22px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--amber);letter-spacing:0.5px;}
+  .jazzcash-card .jc-name{font-size:13px;color:var(--text-muted);margin-top:4px;}
+  select.ec-select{
+    width:100%;background:var(--bg);border:1px solid var(--border);border-radius:7px;
+    padding:12px 14px;color:var(--text);font-size:14.5px;font-family:'Inter',sans-serif;
+  }
+  .enroll-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+  .btn-whatsapp{background:#25D366;color:#0b1a10;font-weight:700;font-size:14px;padding:12px 18px;border:none;border-radius:7px;cursor:pointer;}
+  .btn-email{background:transparent;border:1px solid var(--border);color:var(--text);font-weight:600;font-size:14px;padding:12px 18px;border-radius:7px;cursor:pointer;}
+
+  /* ADMIN PANEL (merged) */
+  .adm-section{border-top:1px solid var(--border);}
+  .adm-gate{max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:36px;}
+  .adm-gate h2{font-size:20px;margin-bottom:8px;}
+  .adm-gate p{color:var(--text-muted);font-size:14px;margin-bottom:22px;}
+  .adm-lock-btn{background:none;border:none;color:var(--text-muted);font-size:12.5px;text-decoration:underline;cursor:pointer;margin-top:18px;}
+
+  .adm-stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+  .adm-stat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;}
+  .adm-stat-card .s-label{font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-bottom:8px;}
+  .adm-stat-card .s-val{font-size:26px;font-weight:800;font-family:'JetBrains Mono',monospace;}
+
+  .adm-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;}
+  .adm-toolbar input{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:10px 14px;color:var(--text);font-size:14px;width:260px;}
+
+  .adm-add-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:24px;display:none;}
+  .adm-add-panel.open{display:block;}
+  .adm-add-panel h3{font-size:16px;margin-bottom:16px;}
+  .adm-add-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;}
+
+  .adm-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .adm-table thead th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;padding:14px 16px;background:var(--surface-2);border-bottom:1px solid var(--border);}
+  .adm-table tbody td{padding:14px 16px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:middle;}
+  .adm-table tbody tr:last-child td{border-bottom:none;}
+  .adm-table tbody tr.suspended{opacity:0.55;}
+  .adm-s-name{font-weight:700;}
+  .adm-s-contact{color:var(--text-muted);font-size:12.5px;font-family:'JetBrains Mono',monospace;}
+  .adm-badge{display:inline-block;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:700;padding:3px 8px;border-radius:5px;margin-right:4px;}
+  .adm-badge.vip{background:rgba(210,168,255,0.15);color:#d2a8ff;}
+  .adm-badge.suspended{background:rgba(255,123,114,0.15);color:#ff7b72;}
+  .adm-action-group{display:flex;gap:6px;flex-wrap:wrap;}
+  .adm-diamond-cell{display:flex;align-items:center;gap:8px;}
+  .adm-diamond-count{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--blue);}
+  .adm-empty-state{text-align:center;padding:60px 20px;color:var(--text-muted);}
+  .btn-sm{background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-size:12.5px;padding:7px 11px;border-radius:6px;cursor:pointer;}
+  .btn-sm:hover{border-color:var(--text-muted);}
+  .btn-sm.on{border-color:var(--amber);color:var(--amber);}
+  .btn-sm.danger:hover{border-color:#ff7b72;color:#ff7b72;}
+
+  @media (max-width:900px){
+    .adm-stat-row{grid-template-columns:1fr 1fr;}
+    .adm-add-grid{grid-template-columns:1fr 1fr;}
+    .adm-table, .adm-table thead, .adm-table tbody, .adm-table th, .adm-table td, .adm-table tr{display:block;}
+    .adm-table thead{display:none;}
+    .adm-table tbody tr{border-bottom:1px solid var(--border);padding:14px 0;}
+    .adm-table tbody td{border:none;padding:6px 0;}
+    .adm-table tbody td::before{content:attr(data-label);display:block;font-size:11px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-bottom:3px;}
+  }
+
+  /* SIGNUP */
+  .signup{border-top:1px solid var(--border);}
+  .signup-box{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:48px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;
+  }
+  .signup-copy h2{margin-bottom:14px;}
+  .signup-copy p{color:var(--text-muted);font-size:15px;}
+  form{display:flex;flex-direction:column;gap:12px;}
+  .field label{display:block;font-size:13px;color:var(--text-muted);margin-bottom:6px;font-family:'JetBrains Mono',monospace;}
+  .field input{
+    width:100%;background:var(--bg);border:1px solid var(--border);border-radius:7px;
+    padding:12px 14px;color:var(--text);font-size:14.5px;font-family:'Inter',sans-serif;
+    transition:border-color .15s ease;
+  }
+  .field input:focus{outline:none;border-color:var(--amber);}
+  .field input:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+  .field .err{color:#ff7b72;font-size:12.5px;margin-top:5px;min-height:16px;}
+  .signup button{margin-top:6px;}
+  .form-msg{font-size:13.5px;margin-top:4px;font-family:'JetBrains Mono',monospace;}
+  .form-msg.success{color:var(--green);}
+  .form-msg.error{color:#ff7b72;}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:36px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer .fmono{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-muted);}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .feature-grid{grid-template-columns:1fr;}
+    .signup-box{grid-template-columns:1fr;padding:32px 24px;}
+    .price-grid{grid-template-columns:1fr;}
+    .enroll-box{grid-template-columns:1fr;padding:28px 22px;}
+    h1.headline{font-size:36px;}
+    .nav-links{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .term-body .line{animation:none;opacity:1;}
+    .cursor{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="bracket">&lt;</span>CodeCraft<span class="bracket">/&gt;</span></div>
+    <div class="nav-links">
+      <a href="#features">Why CodeCraft</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#enroll">Enroll</a>
+      <a href="#signup">Sign up</a>
+      <a href="#admin">Admin</a>
+    </div>
+    <a href="#signup" class="nav-cta">Start learning</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">FREE HTML &amp; CSS FUNDAMENTALS TRACK</div>
+      <h1 class="headline">Code smarter,<br><span class="accent">not harder.</span></h1>
+      <p class="sub">CodeCraft teaches HTML and CSS from first principles with bite-sized lessons, real web pages, and instant visual feedback — no prior experience needed.</p>
+      <div class="hero-ctas">
+        <a href="#signup"><button class="btn-primary">Start learning free</button></a>
+        <a href="#curriculum"><button class="btn-ghost">See the curriculum</button></a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">lesson_01.html</span>
+      </div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">WHY CODECRAFT</div>
+      <h2>Built for people who've never built a web page.</h2>
+      <p>Every lesson is designed to remove friction, not add features.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="fico">01_bite_sized</div>
+        <h3>10-minute lessons</h3>
+        <p>Short, focused lessons that fit into a lunch break — no multi-hour video lectures.</p>
+      </div>
+      <div class="feature">
+        <div class="fico">02_live_preview</div>
+        <h3>No setup required</h3>
+        <p>Write real HTML and CSS and see your page render live in the browser. Nothing to install.</p>
+      </div>
+      <div class="feature">
+        <div class="fico">03_instant_feedback</div>
+        <h3>Feedback as you type</h3>
+        <p>Watch your page change the moment you edit a tag or a style — see exactly what did what.</p>
+      </div>
+      <div class="feature">
+        <div class="fico">04_projects</div>
+        <h3>Learn by building</h3>
+        <p>Every module ends in a real page you designed and styled yourself, not just a quiz.</p>
+      </div>
+      <div class="feature">
+        <div class="fico">05_pace</div>
+        <h3>Go at your pace</h3>
+        <p>Track your progress and pick up exactly where you left off, on any device.</p>
+      </div>
+      <div class="feature">
+        <div class="fico">06_community</div>
+        <h3>Ask when you're stuck</h3>
+        <p>Get unstuck fast with a community of other beginners learning alongside you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="path" id="curriculum">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">THE PATH</div>
+      <h2>Four steps from zero to your first web page.</h2>
+      <p>Each step builds directly on the last — this order matters.</p>
+    </div>
+    <div class="path-track">
+      <div class="path-step">
+        <div class="path-num">01</div>
+        <h3>HTML structure</h3>
+        <p>Tags, elements, and how a browser reads and builds a page.</p>
+      </div>
+      <div class="path-step">
+        <div class="path-num">02</div>
+        <h3>Text & layout basics</h3>
+        <p>Headings, paragraphs, links, images, and organizing content that makes sense.</p>
+      </div>
+      <div class="path-step">
+        <div class="path-num">03</div>
+        <h3>CSS styling</h3>
+        <p>Colors, fonts, spacing, and the box model — making your page look intentional.</p>
+      </div>
+      <div class="path-step">
+        <div class="path-num">04</div>
+        <h3>Your first project</h3>
+        <p>Combine HTML and CSS to build and style a real page from scratch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">PRICING</div>
+      <h2>Two courses. One flat price each.</h2>
+      <p>Pay once, keep access. No subscriptions.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="ptag">course_01.html</div>
+        <h3>HTML Course</h3>
+        <p class="pdesc">Structure, tags, and the fundamentals of every web page.</p>
+        <div class="price-amount">999<span class="cur">PKR</span></div>
+        <div class="price-note">One-time payment</div>
+        <ul class="price-list">
+          <li>Full HTML fundamentals track</li>
+          <li>Hands-on lessons with live preview</li>
+          <li>Lifetime access to lecture library</li>
+        </ul>
+        <button class="btn-primary" style="width:100%;" onclick="goEnroll('HTML')">Enroll — 999 PKR</button>
+      </div>
+      <div class="price-card">
+        <div class="ptag">course_02.css</div>
+        <h3>CSS Course</h3>
+        <p class="pdesc">Colors, layout, and styling pages that look intentional.</p>
+        <div class="price-amount">999<span class="cur">PKR</span></div>
+        <div class="price-note">One-time payment</div>
+        <ul class="price-list">
+          <li>Full CSS styling track</li>
+          <li>Hands-on lessons with live preview</li>
+          <li>Lifetime access to lecture library</li>
+        </ul>
+        <button class="btn-primary" style="width:100%;" onclick="goEnroll('CSS')">Enroll — 999 PKR</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="enroll" id="enroll">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">ENROLL &amp; PAY</div>
+      <h2>Send payment, then confirm your seat.</h2>
+      <p>Manual JazzCash transfer — no card needed.</p>
+    </div>
+    <div class="enroll-box">
+      <div class="enroll-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h4>Send 999 PKR via JazzCash</h4>
+            <p>Transfer to the account below and keep your transaction ID.</p>
+            <div class="jazzcash-card">
+              <div class="jc-label">JAZZCASH NUMBER</div>
+              <div class="jc-number">0300-6894515</div>
+              <div class="jc-name">CodeCraft</div>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <h4>Fill the form</h4>
+            <p>Add your name, course, and the transaction ID from your JazzCash receipt.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h4>Send confirmation</h4>
+            <p>Tap WhatsApp or Email below — it opens with your details prefilled.</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="enrollForm">
+        <div class="field">
+          <label for="ecName">Your name</label>
+          <input type="text" id="ecName" placeholder="Ada Lovelace">
+        </div>
+        <div class="field">
+          <label for="ecCourse">Course</label>
+          <select id="ecCourse" class="ec-select">
+            <option value="HTML Course — 999 PKR">HTML Course — 999 PKR</option>
+            <option value="CSS Course — 999 PKR">CSS Course — 999 PKR</option>
+            <option value="Both Courses — 1998 PKR">Both Courses — 1998 PKR</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ecTxn">JazzCash transaction ID</label>
+          <input type="text" id="ecTxn" placeholder="e.g. TXN123456789">
+        </div>
+        <div class="field">
+          <label for="ecContact">Your WhatsApp or email (so we can reply)</label>
+          <input type="text" id="ecContact" placeholder="03xx-xxxxxxx or you@email.com">
+        </div>
+        <div class="err" id="enrollErr"></div>
+        <div class="enroll-actions">
+          <button type="button" class="btn-whatsapp" id="sendWhatsapp">Send via WhatsApp</button>
+          <button type="button" class="btn-email" id="sendEmail">Send via Email</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="portal" id="portal">
+  <div class="wrap">
+    <div class="portal-box">
+      <h2>Instructor portal</h2>
+      <p>Restricted access — this space is for the course admin only.</p>
+
+      <div id="portalGate" class="portal-gate">
+        <div class="field">
+          <label for="portalEmail">Admin password</label>
+          <input type="password" id="portalEmail" placeholder="Enter admin password">
+          <div class="err" id="portalErr"></div>
+        </div>
+        <button class="btn-primary" id="portalUnlock" type="button">Unlock</button>
+      </div>
+
+      <div id="portalContent" style="display:none;">
+        <form class="lecture-form" id="lectureForm">
+          <div class="field">
+            <label for="lecTitle">Lecture title</label>
+            <input type="text" id="lecTitle" placeholder="HTML Basics — Lesson 1">
+          </div>
+          <div class="field">
+            <label for="lecLink">Lecture link</label>
+            <input type="text" id="lecLink" placeholder="https://...">
+          </div>
+          <button class="btn-primary" type="submit" style="align-self:flex-start;">Add lecture</button>
+        </form>
+        <ul class="lecture-list" id="lectureList"></ul>
+        <button class="portal-logout" id="portalLogout" type="button">Lock portal</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap">
+    <div class="signup-box">
+      <div class="signup-copy">
+        <h2>Start your first lesson free.</h2>
+        <p>Create your account in 30 seconds. No credit card, no spam — just a link to your first lesson.</p>
+      </div>
+      <form id="signupForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Ada Lovelace">
+          <div class="err" id="nameErr"></div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="ada@example.com">
+          <div class="err" id="emailErr"></div>
+        </div>
+        <button type="submit" class="btn-primary">Create free account</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="adm-section" id="admin">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">ADMIN</div>
+      <h2>Manage students</h2>
+      <p>Unlock courses, grant VIP, suspend accounts, and award diamonds.</p>
+    </div>
+
+    <div id="admGateScreen" class="adm-gate">
+      <h2>Admin access</h2>
+      <p>This panel is restricted to the course admin only.</p>
+      <div class="field">
+        <label for="admGateInput">Admin password</label>
+        <input type="password" id="admGateInput" placeholder="Enter admin password">
+        <div class="err" id="admGateErr"></div>
+      </div>
+      <button class="btn-primary" id="admGateBtn" style="width:100%;">Unlock</button>
+    </div>
+
+    <div id="admDashboard" style="display:none;">
+
+      <div class="adm-stat-row">
+        <div class="adm-stat-card"><div class="s-label">TOTAL STUDENTS</div><div class="s-val" id="admStatTotal">0</div></div>
+        <div class="adm-stat-card"><div class="s-label">VIP MEMBERS</div><div class="s-val" id="admStatVip">0</div></div>
+        <div class="adm-stat-card"><div class="s-label">SUSPENDED</div><div class="s-val" id="admStatSuspended">0</div></div>
+        <div class="adm-stat-card"><div class="s-label">TOTAL DIAMONDS</div><div class="s-val" id="admStatDiamonds">0</div></div>
+      </div>
+
+      <div class="adm-toolbar">
+        <input type="text" id="admSearchBox" placeholder="Search by name or contact...">
+        <div style="display:flex;gap:10px;">
+          <button class="btn-primary" id="admToggleAddBtn">+ Add student</button>
+          <button class="adm-lock-btn" id="admLockBtn">Lock panel</button>
+        </div>
+      </div>
+
+      <div class="adm-add-panel" id="admAddPanel">
+        <h3>Add new student</h3>
+        <div class="adm-add-grid">
+          <div class="field">
+            <label for="admNewName">Name</label>
+            <input type="text" id="admNewName" placeholder="Ada Lovelace">
+          </div>
+          <div class="field">
+            <label for="admNewContact">Contact (WhatsApp / email)</label>
+            <input type="text" id="admNewContact" placeholder="03xx-xxxxxxx or email">
+          </div>
+          <div class="field">
+            <label for="admNewDiamonds">Starting diamonds</label>
+            <input type="number" id="admNewDiamonds" value="0" min="0">
+          </div>
+          <button class="btn-primary" id="admAddStudentBtn">Add student</button>
+        </div>
+      </div>
+
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>HTML</th>
+            <th>CSS</th>
+            <th>Status</th>
+            <th>Diamonds</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="admStudentTable"></tbody>
+      </table>
+      <div class="adm-empty-state" id="admEmptyState" style="display:none;">No students yet. Add your first student above.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fmono">&lt;CodeCraft/&gt; — Code smarter, not harder.</div>
+    <div class="fmono">© 2026 CodeCraft</div>
+  </div>
+</footer>
+
+<script>
+  // Terminal typing animation
+  const codeLines = [
+    { html: '<span class="cm">&lt;!-- your first web page --&gt;</span>', delay: 0 },
+    { html: '<span class="kw">&lt;div</span> <span class="fn">class</span>=<span class="str">"card"</span><span class="kw">&gt;</span>', delay: 500 },
+    { html: '&nbsp;&nbsp;<span class="kw">&lt;h1&gt;</span>Hello, World!<span class="kw">&lt;/h1&gt;</span>', delay: 900 },
+    { html: '<span class="kw">&lt;/div&gt;</span>', delay: 1300 },
+    { html: '', delay: 1500 },
+    { html: '<span class="fn">.card</span> { <span class="kw">color</span>: <span class="str">#F2C14E</span>; }', delay: 1700 },
+    { html: '<span class="cm">&gt;&gt;&gt; rendered ✓</span>', delay: 2300 },
+  ];
+  const term = document.getElementById('termBody');
+  codeLines.forEach((l, i) => {
+    const div = document.createElement('div');
+    div.className = 'line';
+    div.style.animationDelay = l.delay + 'ms';
+    div.innerHTML = l.html || '&nbsp;';
+    term.appendChild(div);
+  });
+  const cursorLine = document.createElement('div');
+  cursorLine.className = 'line';
+  cursorLine.style.animationDelay = '2500ms';
+  cursorLine.innerHTML = '<span class="cursor"></span>';
+  term.appendChild(cursorLine);
+
+  // Enroll & Pay — manual JazzCash confirmation via WhatsApp/email
+  const ADMIN_WHATSAPP = '923006894515'; // 03006894515 in international format
+  const ADMIN_EMAIL = 'codecraftteach@gmail.com';
+
+  function goEnroll(course){
+    const select = document.getElementById('ecCourse');
+    for(const opt of select.options){
+      if(opt.value.startsWith(course)){ select.value = opt.value; break; }
+    }
+    document.getElementById('enroll').scrollIntoView({behavior:'smooth'});
+  }
+
+  function buildEnrollMessage(){
+    const name = document.getElementById('ecName').value.trim();
+    const course = document.getElementById('ecCourse').value;
+    const txn = document.getElementById('ecTxn').value.trim();
+    const contact = document.getElementById('ecContact').value.trim();
+    const err = document.getElementById('enrollErr');
+    err.textContent = '';
+    if(!name || !txn || !contact){
+      err.textContent = 'Please fill in your name, transaction ID, and contact info.';
+      return null;
+    }
+    return {
+      name, course, txn, contact,
+      text: `New CodeCraft enrollment:\nName: ${name}\nCourse: ${course}\nJazzCash Transaction ID: ${txn}\nContact: ${contact}`
+    };
+  }
+
+  document.getElementById('sendWhatsapp').addEventListener('click', () => {
+    const msg = buildEnrollMessage();
+    if(!msg) return;
+    window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg.text)}`, '_blank');
+  });
+
+  document.getElementById('sendEmail').addEventListener('click', () => {
+    const msg = buildEnrollMessage();
+    if(!msg) return;
+    const subject = encodeURIComponent(`CodeCraft Enrollment — ${msg.course}`);
+    const body = encodeURIComponent(msg.text);
+    window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+  });
+
+  // Instructor portal — client-side email gate + lecture list.
+  // NOTE: this only hides the panel from casual visitors; it is not real
+  // authentication. Anyone who reads the page source can see the check.
+  // For real security, replace this with proper backend login later.
+  const ALLOWED_EMAIL = '2012';
+  const gate = document.getElementById('portalGate');
+  const content = document.getElementById('portalContent');
+  const portalEmail = document.getElementById('portalEmail');
+  const portalErr = document.getElementById('portalErr');
+  const lectureList = document.getElementById('lectureList');
+  const lectureForm = document.getElementById('lectureForm');
+
+  function loadLectures(){
+    try{
+      return JSON.parse(localStorage.getItem('codecraft_lectures') || '[]');
+    }catch(e){ return []; }
+  }
+  function saveLectures(list){
+    try{ localStorage.setItem('codecraft_lectures', JSON.stringify(list)); }
+    catch(e){ /* storage unavailable */ }
+  }
+  function renderLectures(){
+    const list = loadLectures();
+    lectureList.innerHTML = '';
+    if(list.length === 0){
+      lectureList.innerHTML = '<li class="portal-empty">No lectures added yet.</li>';
+      return;
+    }
+    list.forEach((lec, i) => {
+      const li = document.createElement('li');
+      li.className = 'lecture-item';
+      li.innerHTML = `
+        <div>
+          <div class="li-title"></div>
+          <div class="li-link"></div>
+        </div>
+        <button class="li-del" type="button" data-i="${i}">Remove</button>
+      `;
+      li.querySelector('.li-title').textContent = lec.title;
+      li.querySelector('.li-link').textContent = lec.link;
+      lectureList.appendChild(li);
+    });
+    lectureList.querySelectorAll('.li-del').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const list = loadLectures();
+        list.splice(Number(btn.dataset.i), 1);
+        saveLectures(list);
+        renderLectures();
+      });
+    });
+  }
+
+  document.getElementById('portalUnlock').addEventListener('click', () => {
+    const val = portalEmail.value.trim().toLowerCase();
+    if(val === ALLOWED_EMAIL){
+      gate.style.display = 'none';
+      content.style.display = 'block';
+      portalErr.textContent = '';
+      renderLectures();
+    } else {
+      portalErr.textContent = 'Access denied. This portal is restricted.';
+    }
+  });
+
+  document.getElementById('portalLogout').addEventListener('click', () => {
+    content.style.display = 'none';
+    gate.style.display = 'block';
+    portalEmail.value = '';
+  });
+
+  lectureForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('lecTitle').value.trim();
+    const link = document.getElementById('lecLink').value.trim();
+    if(!title || !link) return;
+    const list = loadLectures();
+    list.push({ title, link });
+    saveLectures(list);
+    lectureForm.reset();
+    renderLectures();
+  });
+
+  // Signup form validation (client-side demo — connect to a backend to actually create accounts)
+  const form = document.getElementById('signupForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const nameErr = document.getElementById('nameErr');
+    const emailErr = document.getElementById('emailErr');
+    nameErr.textContent = '';
+    emailErr.textContent = '';
+    msg.textContent = '';
+    msg.className = 'form-msg';
+
+    let valid = true;
+    if(name.length < 2){
+      nameErr.textContent = 'Enter your name.';
+      valid = false;
+    }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailPattern.test(email)){
+      emailErr.textContent = 'Enter a valid email address.';
+      valid = false;
+    }
+    if(!valid) return;
+
+    msg.textContent = `Welcome, ${name.split(' ')[0]}! Check ${email} for your first lesson.`;
+    msg.classList.add('success');
+    form.reset();
+  });
+
+  // ===== Admin panel (merged) =====
+  const ADM_PASSWORD = '1313';
+  const ADM_STORAGE_KEY = 'codecraft_students';
+
+  const admGateScreen = document.getElementById('admGateScreen');
+  const admDashboard = document.getElementById('admDashboard');
+
+  document.getElementById('admGateBtn').addEventListener('click', () => {
+    const val = document.getElementById('admGateInput').value.trim();
+    if(val === ADM_PASSWORD){
+      admGateScreen.style.display = 'none';
+      admDashboard.style.display = 'block';
+      document.getElementById('admGateErr').textContent = '';
+      admRender();
+    } else {
+      document.getElementById('admGateErr').textContent = 'Access denied.';
+    }
+  });
+
+  document.getElementById('admLockBtn').addEventListener('click', () => {
+    admDashboard.style.display = 'none';
+    admGateScreen.style.display = 'block';
+    document.getElementById('admGateInput').value = '';
+  });
+
+  function admLoadStudents(){
+    try{ return JSON.parse(localStorage.getItem(ADM_STORAGE_KEY) || '[]'); }
+    catch(e){ return []; }
+  }
+  function admSaveStudents(list){
+    try{ localStorage.setItem(ADM_STORAGE_KEY, JSON.stringify(list)); }
+    catch(e){ /* storage unavailable */ }
+  }
+
+  let admSearchTerm = '';
+
+  function admRender(){
+    const students = admLoadStudents();
+    const filtered = students.filter(s =>
+      s.name.toLowerCase().includes(admSearchTerm) || s.contact.toLowerCase().includes(admSearchTerm)
+    );
+
+    document.getElementById('admStatTotal').textContent = students.length;
+    document.getElementById('admStatVip').textContent = students.filter(s => s.vip).length;
+    document.getElementById('admStatSuspended').textContent = students.filter(s => s.suspended).length;
+    document.getElementById('admStatDiamonds').textContent = students.reduce((sum, s) => sum + (s.diamonds || 0), 0);
+
+    const tbody = document.getElementById('admStudentTable');
+    const emptyState = document.getElementById('admEmptyState');
+    tbody.innerHTML = '';
+
+    if(filtered.length === 0){
+      emptyState.style.display = 'block';
+      return;
+    }
+    emptyState.style.display = 'none';
+
+    filtered.forEach(s => {
+      const tr = document.createElement('tr');
+      if(s.suspended) tr.classList.add('suspended');
+
+      tr.innerHTML = `
+        <td data-label="Student">
+          <div class="adm-s-name"></div>
+          <div class="adm-s-contact"></div>
+          ${s.vip ? '<span class="adm-badge vip">VIP</span>' : ''}
+          ${s.suspended ? '<span class="adm-badge suspended">SUSPENDED</span>' : ''}
+        </td>
+        <td data-label="HTML">
+          <button class="btn-sm ${s.htmlUnlocked ? 'on' : ''}" data-action="toggleHtml" data-id="${s.id}">
+            ${s.htmlUnlocked ? 'Unlocked' : 'Locked'}
+          </button>
+        </td>
+        <td data-label="CSS">
+          <button class="btn-sm ${s.cssUnlocked ? 'on' : ''}" data-action="toggleCss" data-id="${s.id}">
+            ${s.cssUnlocked ? 'Unlocked' : 'Locked'}
+          </button>
+        </td>
+        <td data-label="Status">
+          <div class="adm-action-group">
+            <button class="btn-sm ${s.vip ? 'on' : ''}" data-action="toggleVip" data-id="${s.id}">${s.vip ? 'Remove VIP' : 'Make VIP'}</button>
+            <button class="btn-sm danger" data-action="toggleSuspend" data-id="${s.id}">${s.suspended ? 'Reinstate' : 'Suspend'}</button>
+          </div>
+        </td>
+        <td data-label="Diamonds">
+          <div class="adm-diamond-cell">
+            <button class="btn-sm" data-action="removeDiamond" data-id="${s.id}">−5</button>
+            <span class="adm-diamond-count">${s.diamonds || 0}</span>
+            <button class="btn-sm" data-action="addDiamond" data-id="${s.id}">+5</button>
+          </div>
+        </td>
+        <td data-label="Actions">
+          <button class="btn-sm danger" data-action="delete" data-id="${s.id}">Delete</button>
+        </td>
+      `;
+      tr.querySelector('.adm-s-name').textContent = s.name;
+      tr.querySelector('.adm-s-contact').textContent = s.contact;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('admStudentTable').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if(!btn) return;
+    const id = btn.dataset.id;
+    const action = btn.dataset.action;
+    const students = admLoadStudents();
+    const s = students.find(x => x.id === id);
+    if(!s) return;
+
+    if(action === 'toggleHtml') s.htmlUnlocked = !s.htmlUnlocked;
+    if(action === 'toggleCss') s.cssUnlocked = !s.cssUnlocked;
+    if(action === 'toggleVip') s.vip = !s.vip;
+    if(action === 'toggleSuspend') s.suspended = !s.suspended;
+    if(action === 'addDiamond') s.diamonds = (s.diamonds || 0) + 5;
+    if(action === 'removeDiamond') s.diamonds = Math.max(0, (s.diamonds || 0) - 5);
+    if(action === 'delete'){
+      if(!confirm(`Remove ${s.name} from the student list?`)) return;
+      admSaveStudents(students.filter(x => x.id !== id));
+      admRender();
+      return;
+    }
+
+    admSaveStudents(students);
+    admRender();
+  });
+
+  document.getElementById('admToggleAddBtn').addEventListener('click', () => {
+    document.getElementById('admAddPanel').classList.toggle('open');
+  });
+
+  document.getElementById('admAddStudentBtn').addEventListener('click', () => {
+    const name = document.getElementById('admNewName').value.trim();
+    const contact = document.getElementById('admNewContact').value.trim();
+    const diamonds = parseInt(document.getElementById('admNewDiamonds').value, 10) || 0;
+    if(!name || !contact) return;
+
+    const students = admLoadStudents();
+    students.push({
+      id: 'stu_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      name, contact, diamonds,
+      htmlUnlocked: false, cssUnlocked: false, vip: false, suspended: false
+    });
+    admSaveStudents(students);
+
+    document.getElementById('admNewName').value = '';
+    document.getElementById('admNewContact').value = '';
+    document.getElementById('admNewDiamonds').value = '0';
+    document.getElementById('admAddPanel').classList.remove('open');
+    admRender();
+  });
+
+  document.getElementById('admSearchBox').addEventListener('input', (e) => {
+    admSearchTerm = e.target.value.trim().toLowerCase();
+    admRender();
+  });
+</script>
+
+</body>
+</html>
